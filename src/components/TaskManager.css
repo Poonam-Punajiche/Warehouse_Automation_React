@@ -1,0 +1,70 @@
+/* Styles for TaskManager layout and small UI touches */
+
+.tasks-container {
+    margin-top: 8px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  /* two-column layout used in TaskManager — collapses on small screens */
+  .tasks-container > div {
+    box-sizing: border-box;
+  }
+  
+  @media (min-width: 880px) {
+    .tasks-container .left,
+    .tasks-container .right { /* optional helper classes if used later */
+      /* keep sizing consistent */
+    }
+  }
+  
+  @media (max-width: 879px) {
+    .tasks-container > div {
+      width: 100%;
+    }
+  }
+  
+  /* Task list wrapper */
+  .task-list {
+    display: grid;
+    gap: 8px;
+  }
+  
+  /* individual task card tweaks */
+  .task-card {
+    transition: transform .18s, box-shadow .18s, opacity .2s;
+  }
+  .task-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(16,24,40,0.06);
+  }
+  
+  /* Form container (reusing .chart styles from index.css) */
+  .task-form {
+    width: 100%;
+  }
+  
+  /* small responsive fix for form select/input full width */
+  .task-form .search,
+  .task-form select,
+  .task-form input,
+  .task-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  /* Buttons grouping */
+  .task-form .actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  
+  /* Status chip small alignment */
+  .status-chip {
+    padding: 6px 10px;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 12px;
+  }
